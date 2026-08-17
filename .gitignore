@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# comsocwebapp: the SQLite database this app creates on first run.  "instance/"
+# above already covers where it lands by default, but a DATABASE_FILE pointed
+# somewhere else would not be -- and the file holds real email addresses and
+# real ballots.
+*.sqlite*

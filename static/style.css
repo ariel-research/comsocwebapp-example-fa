@@ -1,0 +1,107 @@
+/* This application's own stylesheet, served because CONFIG sets
+   STATIC_FOLDER to the folder next to app.py.
+
+   It started as a copy of comsocwebapp/static/style.css with a different
+   accent colour -- which is the easy way to restyle an application: copy that
+   file, change the variables in :root, keep the rest.  The one real addition
+   is at the bottom: the run log is the centrepiece of a fair-division app, so
+   it gets a little more room than a generic <pre>. */
+
+:root {
+  --fg: #17201b;
+  --muted: #5f6d64;
+  --bg: #fbfdfb;
+  --line: #d8e2da;
+  --accent: #1f6f52;   /* division green instead of the default blue */
+  --danger: #a4262c;
+  --ok: #1c6b3a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e9efea; --muted: #9aaaa0; --bg: #131816;
+    --line: #2a332d; --accent: #6ec69f; --danger: #e08c90; --ok: #7bc79b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+header, footer {
+  display: flex; align-items: center; gap: 1rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+footer { border: 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+header nav { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.who { color: var(--muted); }
+
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.15rem; margin-top: 2rem; }
+section { border-top: 1px solid var(--line); }
+
+a { color: var(--accent); }
+.hint, .meta { color: var(--muted); }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: .8rem;
+        word-break: break-all; }
+
+table { width: 100%; border-collapse: collapse; margin: .5rem 0; display: block;
+        overflow-x: auto; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); }
+th { font-size: .8rem; text-transform: uppercase; color: var(--muted); }
+
+form { margin: .75rem 0; }
+form label { display: block; margin: .5rem 0; }
+form.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+form.row label { margin: 0; font-size: .85rem; color: var(--muted); }
+form.inline { display: inline-flex; gap: .25rem; margin: 0; }
+label.checkbox { display: inline-flex; gap: .35rem; align-items: center; }
+
+input, select, button {
+  font: inherit; padding: .4rem .5rem;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); color: var(--fg);
+}
+input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+button, .button {
+  background: var(--accent); color: #fff; border-color: transparent;
+  cursor: pointer; text-decoration: none; display: inline-block;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.danger { background: var(--danger); }
+
+.flash { padding: .6rem .8rem; border-radius: 4px; border: 1px solid var(--line); }
+.flash.error { color: var(--danger); border-color: var(--danger); }
+.flash.success { color: var(--ok); border-color: var(--ok); }
+
+.status { padding: .1rem .45rem; border-radius: 999px; border: 1px solid var(--line);
+          font-size: .8rem; }
+.status.open { border-color: var(--ok); color: var(--ok); }
+.status.closed { border-color: var(--danger); color: var(--danger); }
+
+pre { white-space: pre-wrap; background: rgba(127,127,127,.1);
+      padding: .75rem; border-radius: 4px; overflow-x: auto; }
+
+/* The audit trail: every rule here ends its log with the fairness report, and
+   that report is what a housemate actually reads.  Give it a monospace grid so
+   the per-agent lines line up, and a rule-coloured edge so it reads as the
+   conclusion rather than as debug output. */
+pre.run-log {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .85rem; line-height: 1.45;
+  border-inline-start: 3px solid var(--accent);
+}
+
+.cards { list-style: none; padding: 0; display: grid; gap: 1rem;
+         grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.cards li { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

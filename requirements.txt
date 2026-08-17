@@ -1,0 +1,6 @@
+# comsocwebapp is not on PyPI yet, so it is installed straight from GitHub.
+# The [allocation] extra pulls in fairpyx, whose algorithms this application
+# offers alongside its own round-robin rule.  Drop the extra and the app still
+# runs -- register_audited_fairpyx_rule() then registers nothing, and only
+# round_robin_audited appears in the admin's dropdown.
+comsocwebapp[allocation] @ git+https://github.com/ariel-research/comsocwebapp

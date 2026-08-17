@@ -1,0 +1,72 @@
+{# This application's own version of the package's participant/results.html.
+
+   The package's page lists the outcome as one line per token, which is right
+   for a committee election -- the tokens are winners.  Here a token is a whole
+   bundle, "<user id>:<item>|<item>", so this page splits it back apart, puts
+   each housemate's pile on its own row, and marks the row that is yours.  The
+   run log underneath is printed verbatim, exactly as the package does: it is
+   the audit trail, and it says why this split is fair. #}
+{% extends "base.html" %}
+{% block title %}Who got what{% endblock %}
+{% block heading %}Who got what — {{ poll.title }}{% endblock %}
+{% block content %}
+
+{# Defined before the branch below, because the last table on the page reads it
+   whether or not a rule has been run yet. #}
+{% set me = g.user.id|string %}
+{% set my_bundle = [] %}
+
+{% if latest %}
+  <p><strong>Rule:</strong> {{ latest.rule_name }}</p>
+
+  {% if winners %}
+    <table>
+      <thead><tr><th>Housemate</th><th>Their pile</th></tr></thead>
+      <tbody>
+        {% for winner in winners %}
+          {% set parts = winner.split(':', 1) %}
+          {% if parts|length == 2 %}
+            {% if parts[0] == me and parts[1] %}
+              {% set ignored = my_bundle.extend(parts[1].split('|')) %}
+            {% endif %}
+            <tr>
+              <td>{% if parts[0] == me %}<strong>You</strong>
+                  {% else %}Housemate {{ parts[0] }}{% endif %}</td>
+              <td>{{ parts[1].split('|') | join(', ') or '(nothing)' }}</td>
+            </tr>
+          {% else %}
+            {# Some other rule was run, whose outcome is not an allocation. #}
+            <tr><td colspan="2">{{ winner }}</td></tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="hint">The rule produced no allocation — most likely nobody had
+       cast a ballot when it ran.</p>
+  {% endif %}
+
+  <h2>Why this is a fair split</h2>
+  {# Machine output: always left-to-right, whatever the GUI language is. #}
+  <pre class="run-log" dir="ltr">{{ latest.run_log }}</pre>
+{% else %}
+  <p class="hint">The items have not been divided yet. Come back once the
+     ballots are in.</p>
+{% endif %}
+
+<h2>What you said the items were worth</h2>
+<table>
+  <thead><tr><th>Item</th><th>Your points</th><th>Yours?</th></tr></thead>
+  <tbody>
+    {% for row in my_ballot %}
+      <tr>
+        <td>{{ row.option_name }}</td>
+        <td>{{ row.value }}</td>
+        <td>{% if row.option_name in my_bundle %}yes{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="3" class="hint">You have not valued the items yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

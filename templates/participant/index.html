@@ -1,0 +1,38 @@
+{# This application's own version of the package's participant/index.html.
+
+   It is found first because CONFIG sets TEMPLATE_FOLDER to the "templates"
+   folder next to app.py.  Every other page still comes from
+   comsocwebapp/templates/ -- including "base.html", which this file extends,
+   so the header, the flash messages and the footer are unchanged. #}
+{% extends "base.html" %}
+{% block title %}Dividing the flat{% endblock %}
+{% block heading %}Dividing the flat{% endblock %}
+{% block content %}
+
+<p>The lease is up and the furniture has to be split. Say what each item is
+   worth <em>to you</em> by spreading 100 points over the list — the numbers are
+   yours alone, and the other housemates never see them.</p>
+<p class="hint">Nobody has to agree on what anything is worth. Each item goes
+   to exactly one person, and the split is computed so that no housemate envies
+   anyone else's pile by more than a single item. The results page shows the
+   arithmetic behind that claim.</p>
+
+{% if polls %}
+<ul class="cards">
+  {% for s in polls %}
+  <li>
+    <h2>{{ s.title }}</h2>
+    {% if g.user %}
+      <a class="button" href="{{ url_for('participant.ballot', poll_id=s.id) }}">
+        Value the items</a>
+      <a href="{{ url_for('participant.results', poll_id=s.id) }}">Who got what</a>
+    {% else %}
+      <a class="button" href="{{ url_for('auth.login') }}">Log in to take part</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="hint">Nothing is open for valuation at the moment.</p>
+{% endif %}
+{% endblock %}
