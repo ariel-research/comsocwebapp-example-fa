@@ -18,8 +18,8 @@ things, and it keeps working — it depends only on `comsocwebapp`.
 Requires **Python 3.10+**.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m venv --system-site-packages venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
 pip install --upgrade pip          # avoid "project name unknown" with older pip
 pip install -r requirements.txt --upgrade
 
