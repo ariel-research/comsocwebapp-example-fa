@@ -307,7 +307,14 @@ register_audited_fairpyx_rule(
 adapters.register_fairpyx_rule(
     "high_multiplicity_fair_allocation",
     headline="Rule: fairpyx high-multiplicity fair allocation"
-             " (envy-free and Pareto-optimal, when such an allocation exists).")
+             " (envy-free and Pareto-optimal, when such an allocation exists)"
+             " By Bredereck, Figiel, Kaczmarczyk, Knopa and Niedermeier.")
+adapters.register_fairpyx_rule(
+    "fair_division_under_cardinality_constraints",
+    headline="Rule: fairpyx fair division under cardinality constraints"
+             " (EF1 with cardinality constraints on categories)" \
+             " By Biswas and Barman (2018).")
+
 
 
 # --------------------------------------------------------------------------
