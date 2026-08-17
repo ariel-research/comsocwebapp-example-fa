@@ -308,7 +308,7 @@ adapters.register_fairpyx_rule(
     "high_multiplicity_fair_allocation",
     headline="Rule: fairpyx high-multiplicity fair allocation"
              " (envy-free and Pareto-optimal, when such an allocation exists)"
-             " By Bredereck, Figiel, Kaczmarczyk, Knopa and Niedermeier.")
+             " By Bredereck, Figiel, Kaczmarczyk, Knop and Niedermeier.")
 adapters.register_fairpyx_rule(
     "fair_division_under_cardinality_constraints",
     headline="Rule: fairpyx fair division under cardinality constraints"
