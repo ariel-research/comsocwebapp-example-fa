@@ -304,6 +304,10 @@ register_audited_fairpyx_rule(
     "almost_egalitarian_allocation",
     "Rule: fairpyx almost-egalitarian allocation -- pushes up the worst-off"
     " agent's value rather than the sum.")
+adapters.register_fairpyx_rule(
+    "high_multiplicity_fair_allocation",
+    headline="Rule: fairpyx high-multiplicity fair allocation"
+             " (envy-free and Pareto-optimal, when such an allocation exists).")
 
 
 # --------------------------------------------------------------------------
